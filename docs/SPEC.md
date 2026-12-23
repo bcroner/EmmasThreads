@@ -25,7 +25,9 @@ Text marked **[proposed]** is a suggestion that needs the owner's yes or no.
 
 Skirts a month is people × 160 hours × 75% on the machines ÷ hours per skirt. Hours per skirt are 4.5 in tiers 1 and 2, and an assumed 2.0 in tier 3, where cutting is automatic and each person repeats one operation.
 
-## 2. Decision needed: what the three upper prices buy
+## 2. What the three upper prices buy
+
+**Working assumption: option A.** The owner is open on this, so it can still change.
 
 This is the same question as section 2 of the SophiesBakeries specification, and both should get the same answer. For scale:
 
@@ -125,7 +127,7 @@ Tommy Hilfiger, Gucci, Dolce & Gabbana and the machine brands are reference poin
 
 ## 10. Road to version 0.2
 
-1. Settle section 2 and the open items in TIER-10K.md.
+1. Confirm section 2 and settle the open items in TIER-10K.md.
 2. Sew the skirt and the cloak in test cloth, on more than one body, and correct the drafts.
 3. Build and test the removable pull.
 4. Draft trousers and a jacket, which most of the Extra Zipper places need.

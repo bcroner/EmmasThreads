@@ -35,4 +35,4 @@ Version 0.1, draft:
 
 ## License
 
-GNU Affero GPL, version 3 or later.
+GNU Affero GPL, version 3 or later. Machine design files in `hardware/` use CERN-OHL-S-2.0; see [hardware/README.md](hardware/README.md).

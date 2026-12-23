@@ -39,8 +39,13 @@ Required from the first prototype:
 4. Automatic heat-off after 20 minutes without use.
 5. Mains wiring checked by a qualified person. Selling presses needs testing by a recognized lab.
 
-## License: one decision
+## License
 
-The project license is the GNU AGPL, version 3 or later. It protects the code, drawings and CAD files. **It may not reach a physical machine built from them**, because copyright covers the drawing more clearly than the thing drawn. A company could possibly sell modified machines without sharing its changes.
+Two licenses, one for each kind of work:
 
-The CERN Open Hardware Licence, strongly reciprocal version (CERN-OHL-S-2.0), was written for this gap. **[proposed]** Offer the `hardware/` folder under both licenses and keep the AGPL everywhere else. This is worth an hour with a lawyer.
+| What | License | Why |
+|---|---|---|
+| Design files: CAD, drawings, schematics, parts lists | CERN-OHL-S-2.0 | Written for hardware. Its duty to share the design also covers products made from it |
+| Software and firmware | AGPL-3.0-or-later | Same as the rest of the project |
+
+Design files are not offered under a choice of the two. With a choice, a manufacturer could pick the AGPL and avoid the hardware terms. See [hardware/README.md](../hardware/README.md) for how to mark files.
