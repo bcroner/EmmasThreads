@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Holidays Too</title>
+<meta name="claude:search" content="Brand showcase website for Holidays Too, dark costumes for every holiday, from Halloween to National Cheeseburger Day. Pick a tombstone in a moonlit graveyard to raise its costume, then draft a made-to-measure hooded cloak pattern. Night teal and bone, illustrated. Also: gothic costume shop landing page, holiday calendar, cloak pattern generator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dark wear for every holiday, made to measure.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Alegreya+Sans:wght@400;700&display=swap">
+<style>
+/* SPDX-License-Identifier: AGPL-3.0-or-later. A night subject: one palette in both themes. */
+:root{color-scheme:dark;--night:#10282d;--hill:#1c4144;--earth:#0a1719;--bone:#f0e9d9;--vein:#ff7a66;--ink:#0c1719}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--night);color:var(--bone);font:18px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Grenze Gotisch",Georgia,serif;font-weight:700;line-height:1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(48px,7.4vw,84px)}h2{font-size:clamp(36px,5vw,54px)}p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+button,.btn{font:700 17px "Alegreya Sans",system-ui,sans-serif;min-height:46px;padding:0 20px;border:2px solid currentColor;border-radius:3px;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+:focus-visible{outline:3px solid var(--vein);outline-offset:3px}.small{font-size:15.5px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+nav{position:absolute;z-index:2;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:14px max(5vw,16px)}
+nav b{font:700 29px "Grenze Gotisch",Georgia,serif;margin-right:18px}nav a{padding:10px 0;font-weight:700}
+.hero{position:relative;background:radial-gradient(circle at 73% 27%,#4f7f80 0,#24494d 26%,var(--night) 58%);overflow:hidden}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);max-width:1260px;margin:auto;padding:92px max(4vw,16px) 0;align-items:end}
+.scene>div{padding-bottom:64px;position:relative;z-index:1}#who{font:700 clamp(28px,3.6vw,38px)/1.05 "Grenze Gotisch",Georgia,serif;margin:0 0 .3em}
+#when{color:var(--vein);font-weight:700;margin:0 0 .2em}#tale{min-height:7.6em;font-size:19px}
+#cos{display:block;width:100%;height:min(64vh,590px);overflow:visible}.rise{animation:rise .8s cubic-bezier(.2,.8,.3,1)}@keyframes rise{from{transform:translateY(60%);opacity:0}}
+.yard{background:linear-gradient(var(--hill),var(--earth));padding:0 max(4vw,16px) 40px;position:relative}
+.yard::before{content:"";position:absolute;inset:-34px -5% auto;height:70px;background:var(--hill);border-radius:50% 50% 0 0/100% 100% 0 0}
+.stones{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;max-width:1260px;margin:auto;align-items:end}
+.stones button{font:700 21px "Grenze Gotisch",Georgia,serif;flex-direction:column;justify-content:center;text-align:center;border:0;min-height:148px;padding:20px 6px 12px;background:linear-gradient(100deg,#93a39d,#6b7f7b);color:var(--ink);border-radius:60px 60px 3px 3px;box-shadow:inset -7px 0 #0002,0 10px 0 -3px #0a171988;line-height:1.1;transition:transform .2s}
+.stones button:nth-child(even){min-height:128px;border-radius:14px 14px 3px 3px;transform:rotate(-1.4deg)}.stones button:hover{transform:translateY(-6px)}
+.stones button[aria-pressed=true]{background:linear-gradient(100deg,#fffaf0,#d9cfba)}.stones i{font:500 14.5px "Alegreya Sans",sans-serif;margin-top:8px}
+@media(max-width:900px){.stones{grid-template-columns:repeat(4,minmax(0,1fr))}.stones button{min-height:122px;font-size:19px;border-radius:44px 44px 3px 3px}}
+@media(max-width:640px){.scene{grid-template-columns:minmax(0,1fr);padding-top:118px}nav{gap:0 13px}nav b{width:100%}nav a{font-size:15px}.scene>div{padding-bottom:6px}#tale{min-height:0}#cos{height:420px}.stones{gap:8px}.stones button{padding-inline:2px;font-size:16px}}
+</style>
+<nav><b>Holidays Too</b><a href="#why">The dark side</a><a href="#fit">Get measured</a><a href="#make">Make your own</a></nav>
+<header class="hero"><div class="scene">
+ <div><h1>Every holiday has a dark side</h1>
+ <p id="when"></p><p id="who"></p><p id="tale" aria-live="polite"></p>
+ <a class="btn" href="#fit">Cut one to my size</a></div>
+ <svg id="cos" viewBox="0 -48 400 608" role="img" aria-label=""></svg></div>
+ <div class="yard"><div class="stones" id="stones" role="group" aria-label="Holidays"></div></div>
+</header>
+
+<style>
+.card{background:var(--bone);color:var(--ink);border:clamp(14px,3vw,34px) solid #050a0b;outline:1px solid var(--bone);padding:clamp(24px,5vw,60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,64px)}
+.card h2{margin:0}.card p:last-child{margin:0}@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="why" style="background:var(--earth)"><div class="in card"><h2>You were told to hide it. Wear it instead.</h2>
+<div><p>Everyone has a part that lingers at the graveside, roots for the villain and wants to know what happens after. It is nothing to be ashamed of.</p><p>Holidays Too gives that part something to wear and a date to wear it. Halloween gets one night. The rest of the calendar deserves a funeral too, all the way down to National Cheeseburger Day.</p></div></div></section>
+
+<style>
+.fit{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}.fit form{display:grid;gap:12px}
+.fit label{display:grid;grid-template-columns:1fr 104px;align-items:center;gap:10px;line-height:1.2}.units{display:flex;gap:8px}.units button[aria-pressed=true]{background:var(--ink);color:var(--bone)}
+.fit input{font:17px "Alegreya Sans",sans-serif;height:44px;padding:0 10px;border:2px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink);width:100%}
+#pat{background:var(--night);color:var(--bone);padding:16px;overflow-x:auto}#pat svg{min-width:520px}#pat svg{display:block;width:100%;height:auto}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0}.facts b{display:block;font:700 clamp(29px,4vw,44px)/1 "Grenze Gotisch",Georgia,serif}
+#err{color:#a3200f;font-weight:700;margin:0;min-height:1.5em}@media(max-width:760px){.fit{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="fit" style="background:var(--bone);color:var(--ink)"><div class="in"><h2>Measured for the occasion</h2>
+<p>An undertaker takes your measurements once. We are happy to take them every year. Four numbers draft the hooded cloak beneath most of these costumes, and they stay in this browser.</p>
+<div class="fit"><form id="m" autocomplete="off"><div class="units" role="group" aria-label="Units"><button type="button" id="uin" aria-pressed="true">Inches</button><button type="button" id="ucm" aria-pressed="false">Centimetres</button></div>
+ <label for="neck">Around the base of the neck<input id="neck" inputmode="decimal"></label>
+ <label for="drop">Neck to hem, 2 in clear of the floor<input id="drop" inputmode="decimal"></label>
+ <label for="head">Around the head<input id="head" inputmode="decimal"></label>
+ <label for="over">Neck to neck, over the crown<input id="over" inputmode="decimal"></label><p id="err" role="alert"></p></form>
+<div><div id="pat"></div><div class="facts" id="facts"></div><button id="copyPat">Copy the cutting file</button> <button id="copyOrder">Copy this commission</button>
+<p class="small" style="margin-top:14px">True-scale SVG, seam lines only, for cloth without a one-way nap. Ease the hood into the neckline with pleats. Fasten with a breakaway clasp and keep every cloak away from open flame. First-draft pattern: sew a test before cutting good cloth.</p></div></div></div></section>
+
+<style>
+.tiers{list-style:none;margin:26px 0;padding:0;display:flex;align-items:end;gap:10px}.tiers li{flex:1;min-height:var(--h);background:var(--hill);padding:18px 14px;border-radius:10px 10px 0 0}
+.tiers b{display:block;font:700 clamp(25px,3vw,36px)/1 "Grenze Gotisch",Georgia,serif;margin-bottom:8px}
+footer{background:var(--earth);padding:40px max(5vw,16px)}footer p{max-width:82ch}
+@media(max-width:760px){.tiers{display:grid;gap:4px}.tiers li{min-height:0;border-radius:0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px}}
+</style>
+<section class="band" id="make"><div class="in"><h2>Bury our designs under your own</h2>
+<p>Holidays Too shows what a designer can do with EmmasThreads, an open standard for starting a fashion house. Buy the package at your price level and it brings the machines, the plans and the patterns. Each level costs 100 times the last, plus a third of its price each month to run.</p>
+<ol class="tiers"><li style="--h:120px"><b>$10.0K</b>One designer, one room</li><li style="--h:160px"><b>$1.00M</b>An atelier that cuts and fits in-house</li><li style="--h:200px"><b>$100M</b>Regional factories</li><li style="--h:240px"><b>$10.0B</b>A global brand house</li><li style="--h:280px"><b>$1.00T</b>Fiber, mills, factories, stores and recycling</li></ol>
+<a class="btn" href="https://github.com/bcroner/EmmasThreads">Read the standard on GitHub</a></div></section>
+<footer><div class="in"><p><b>Not on sale yet.</b> These are concept designs in adult sizes. Made-to-measure orders will open through the <a href="https://github.com/bcroner/NOMGR">NOMGR</a> market when it launches.</p>
+<p class="small">For something warmer, and strictly for grown-ups, see <a href="https://extrazipper.com">Extra Zipper</a>. Free software under the GNU AGPL, version 3 or later: <a href="https://github.com/bcroner/EmmasThreads">source</a>.</p></div></footer>
+
+<script src="draft.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),R=x=>Math.round(x*10)/10;
+/* Drawing kit: moonlight from the upper right. */
+const cloak=(c,e,l)=>`<path d="M200 118C146 128 122 190 112 268L66 530Q200 560 334 530L288 268C278 190 254 128 200 118z" fill="${c}"/><path d="M200 118C254 128 278 190 288 268L334 530Q306 537 276 541L252 280C246 200 232 146 200 118z" fill="${e}"/><path d="M200 168L160 546Q200 550 240 546z" fill="${l}"/><path d="M150 250L112 538M126 330L90 533M262 330L296 538" stroke="#0005" stroke-width="5" fill="none"/>`;
+const hood=(c,e)=>`<path d="M200 30C142 34 132 104 146 164Q200 196 254 164C268 104 258 34 200 30z" fill="${c}"/><path d="M200 30C258 34 268 104 254 164Q244 170 232 173C246 110 238 50 200 30z" fill="${e}"/><path d="M200 60C164 62 162 118 172 152Q200 168 228 152C238 118 236 62 200 60z" fill="#04090a"/>`;
+const eyes=(c,y=108)=>`<ellipse cx="187" cy="${y}" rx="5" ry="3.4" fill="${c}"/><ellipse cx="213" cy="${y}" rx="5" ry="3.4" fill="${c}"/>`;
+const dots=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const H=[
+{n:'Groundhog Day',m:2,d:2,c:'The Shadow',t:'He saw it. It saw him back. A fur-edged burrower’s shroud with round ears, long teeth, and a second cloak sewn flat behind the first, so your shadow follows half a step late.',
+ art:()=>`<path d="M196 160L-70 520Q-10 556 120 540L230 200z" fill="#04090a" opacity=".55"/>`+cloak('#5a4a40','#7d695b','#241c18')+`<circle cx="148" cy="50" r="22" fill="#5a4a40"/><circle cx="252" cy="50" r="22" fill="#7d695b"/><circle cx="148" cy="52" r="11" fill="#241c18"/><circle cx="252" cy="52" r="11" fill="#241c18"/>`+hood('#5a4a40','#7d695b')+eyes('#f0e9d9')+`<path d="M190 134h9v21h-9zM201 134h9v21h-9z" fill="#f0e9d9"/>`+dots(17,i=>`<path d="M${126+i*9} ${176+Math.sin(i/16*Math.PI)*26}l-6 24 11-7 3 10 4-26z" fill="#c9b7a0"/>`)},
+{n:'Valentine’s Day',m:2,d:14,c:'Cardiac Arrest',t:'Love, with the lid off. A tall-collared black coat embroidered with an anatomical heart, its vessels running down to the hem in red thread. Someone broke it. Wear the evidence.',
+ art:()=>cloak('#20161d','#43303b','#8e1626')+`<path d="M138 168L118 60 196 150 204 150 282 60 262 168Q200 206 138 168z" fill="#8e1626"/><path d="M204 150L282 60 262 168Q238 184 212 187z" fill="#b8283a"/><ellipse cx="200" cy="100" rx="31" ry="40" fill="#e6d9c8"/><path d="M200 60a31 40 0 0 1 0 80 52 60 0 0 0 0-80" fill="#fff6e8"/><path d="M168 96Q170 50 202 50T234 98Q222 72 200 70T168 96z" fill="#0b0709"/><path d="M181 103h13M207 103h13" stroke="#0b0709" stroke-width="5"/><path d="M192 126h17" stroke="#8e1626" stroke-width="4"/>
+ <path d="M196 250C160 224 146 262 160 292 170 316 196 330 206 344 226 326 250 300 244 268 238 236 212 236 196 250z" fill="#d2263c"/><path d="M206 344C226 326 250 300 244 268 240 250 230 242 220 241 236 274 222 312 206 344z" fill="#ff7a66"/><path d="M190 250C186 230 192 216 206 214M208 246C212 226 226 220 238 226" stroke="#d2263c" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M200 340C190 400 150 430 138 530M210 340C220 410 262 440 268 534M176 312C150 350 130 390 104 520M236 304C262 350 280 420 304 528M168 440L152 470M246 430L240 480" stroke="#d2263c" stroke-width="4" fill="none" stroke-linecap="round"/>`},
+{n:'Ides of March',m:3,d:15,c:'Twenty-Three',t:'A good white toga, ruined. One red-lined slash for each wound the history books counted. Bring friends. Watch their hands.',
+ art:()=>cloak('#cfc8b8','#f5efe1','#a89f8d')+`<path d="M130 190Q230 210 286 300L300 470Q250 330 118 262z" fill="#fffaf0"/><path d="M130 190Q230 210 286 300" stroke="#7a1f3d" stroke-width="10" fill="none"/><path d="M178 130h44v34q-22 14-44 0z" fill="#a9755a"/><ellipse cx="200" cy="100" rx="32" ry="41" fill="#c48f70"/><path d="M200 59a32 41 0 0 1 0 82 54 62 0 0 0 0-82" fill="#e2b190"/><path d="M168 90Q172 54 200 55T232 90Q216 76 200 77T168 90z" fill="#3a2a22"/><path d="M182 104h12M206 104h12M190 126q10-6 20 0" stroke="#3a2a22" stroke-width="4" fill="none"/>`+dots(9,i=>`<ellipse cx="${164+i*9}" cy="${80-Math.sin(i/8*Math.PI)*22}" rx="10" ry="4.4" transform="rotate(${-58+i*14} ${164+i*9} ${80-Math.sin(i/8*Math.PI)*22})" fill="${i%2?'#8aa05a':'#667c3f'}"/>`)+dots(23,i=>{const y=215+Math.floor(i/4)*50+(i%4)*9,x=136+(i%4)*38+(Math.floor(i/4)%2)*16;return `<path d="M${x} ${y}q7 9 2 25q-9-10-2-25z" fill="#b3122d"/>`})},
+{n:'Tax Day',m:4,d:15,c:'The Collector',t:'Two things are certain, and tonight you are both. A ledger-grey reaper’s robe, a pen for a scythe, and a receipt that never reaches the end.',
+ art:()=>`<path d="M322 60L300 540" stroke="#7b6a55" stroke-width="9"/><path d="M322 62Q230 20 140 66 236 50 318 92z" fill="#dfe6e4"/><path d="M322 62Q230 20 140 66 236 38 320 76z" fill="#fff"/>`+cloak('#39484c','#5c6d71','#141c1e')+hood('#39484c','#5c6d71')+`<path d="M200 74c-20 0-28 18-25 36 2 12 9 14 10 28h30c1-14 8-16 10-28 3-18-5-36-25-36z" fill="#f0e9d9"/><circle cx="188" cy="106" r="8" fill="#04090a"/><circle cx="212" cy="106" r="8" fill="#04090a"/><path d="M200 116l-4 9h8zM190 130v8M197 130v8M204 130v8M211 130v8" stroke="#04090a" stroke-width="2"/><path d="M292 300q14-14 26 0v22q-14 12-28 0z" fill="#f0e9d9"/><path d="M118 300h72v52h-72z" fill="#7a1f3d"/><path d="M124 306h60v40h-60z" fill="#f0e9d9"/><path d="M138 340h34C176 420 128 440 150 500 158 524 120 536 60 540L56 520C100 520 130 512 120 494 96 440 142 420 138 340z" fill="#fffaf0"/><path d="M144 362h22M144 376h22M140 392h22M134 412h22M126 434h22M122 456h22M124 478h22" stroke="#8b979a" stroke-width="3"/>`},
+{n:'National Donut Day',donut:1,c:'The Hole',t:'Everyone looks at the ring. You are what’s missing from it. A glazed halo around an empty hood, with sprinkles scattered down the shoulders like the last of the party.',
+ art:()=>cloak('#3a2333','#5c3c51','#160c13')+`<path d="M200 112C150 116 124 176 116 226q12 26 22 0 9 44 24 4 10 58 26 4 9 40 22 0 12 50 26 0 12 32 24-6 10 26 20-6C268 172 248 116 200 112z" fill="#e88aa5"/><path d="M200 112C248 116 268 172 280 222q-10 32-20 6-2 6-6 10C250 180 236 130 200 112z" fill="#ffb3c6"/><circle cx="200" cy="92" r="73" fill="#b8763f"/><path d="M200 19a73 73 0 0 1 0 146 100 100 0 0 0 0-146" fill="#dda064"/><circle cx="200" cy="90" r="64" fill="#e88aa5"/><path d="M200 26a64 64 0 0 1 0 128 90 90 0 0 0 0-128" fill="#ffb3c6"/><circle cx="200" cy="92" r="33" fill="#04090a"/><path d="M176 70a33 33 0 0 1 52 4" stroke="#8a4a2a" stroke-width="5" fill="none"/>`+eyes('#fff',96)+dots(30,i=>{const a=i*2.4,r=i<17?47+(i%3)*6:0,x=i<17?200+r*Math.cos(a):136+(i*37)%128,y=i<17?90+r*Math.sin(a):178+(i*23)%36;return `<path d="M${R(x)} ${R(y)}l${R(8*Math.cos(i))} ${R(8*Math.sin(i))}" stroke="${['#fff','#7fd1c7','#f4d35e','#d2263c'][i%4]}" stroke-width="4" stroke-linecap="round"/>`})},
+{n:'National Cheeseburger Day',m:9,d:18,c:'The Last Patty',t:'Dearly beloved, we are gathered here to eat. An undertaker’s frock coat in char-grilled brown, a lettuce ruff, a cape of melting cheese, and a sesame-seed dome worn low over the eyes. Lilies optional. Fries encouraged.',
+ art:()=>cloak('#3b211a','#5e382b','#c23b2a')+`<path d="M200 168L176 400 200 420 224 400z" fill="#f0e9d9"/><path d="M193 206l7 10 7-10 5 90-12 18-12-18z" fill="#0c1719"/><path d="M200 140C150 146 118 186 104 232L140 228 150 268 170 226 206 246 236 224 252 286 268 226 298 234C284 186 250 146 200 140z" fill="#f0a92b"/><path d="M200 140C250 146 284 186 298 234L268 226 252 286 244 256C250 200 234 160 200 140z" fill="#ffcf5a"/><path d="M122 176q8-20 20-10 8-20 22-8 12-18 24-6 12-14 24 0 14-14 24 6 16-10 22 8 14-4 20 14-14 26-32 18-14 18-30 6-16 14-30 0-18 12-32-4-24 4-32-24z" fill="#6f9c3d"/><path d="M200 156q12-18 24-4 14-14 24 6 16-10 22 8 6 10 0 14-14 14-26 4-14 18-30 6-12 10-22 4z" fill="#97c15a"/><ellipse cx="200" cy="112" rx="33" ry="40" fill="#d9ccb8"/><path d="M200 72a33 40 0 0 1 0 80 52 60 0 0 0 0-80" fill="#fff6e8"/><path d="M182 119h12M206 119h12" stroke="#0c1719" stroke-width="5"/><path d="M190 138q10-5 20 0" stroke="#5a2b22" stroke-width="3.5" fill="none"/><path d="M118 98C112 30 152-6 200-6S288 30 282 98q-82 26-164 0z" fill="#b8702c"/><path d="M200-6c48 0 88 36 82 104q-22 7-46 10C252 60 240 12 200-6z" fill="#e39a4a"/><path d="M112 92q88 28 176 0l2 14q-90 28-180 0z" fill="#3b211a"/>`+[[150,44],[172,20],[200,34],[226,14],[250,44],[182,60],[222,62],[140,74],[262,76]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="3.4" fill="#fff3d6" transform="rotate(${i*37} ${x} ${y})"/>`).join('')+`<path d="M130 330q14-12 26 0v20q-12 10-26 0z" fill="#0c1719"/><path d="M144 344Q140 420 120 470" stroke="#6f9c3d" stroke-width="5" fill="none"/><path d="M146 330C120 312 118 280 128 262 138 280 144 284 148 264 156 284 162 280 174 268 178 296 164 318 146 330z" fill="#fff"/><path d="M148 310l-3-26" stroke="#f0a92b" stroke-width="4"/>`},
+{n:'Halloween',m:10,d:31,c:'The Host',t:'The old one, from before the pumpkins, when they carved turnips and meant it. A ragged moss cloak, a lantern for a face, and a door that opens before you knock.',
+ art:()=>cloak('#2b3b2c','#47604a','#0d140e')+`<path d="M200 122C152 130 124 186 116 240l20-10 10 34 18-30 20 40 18-38 22 36 16-34 20 26 6-32 18 10C276 186 248 130 200 122z" fill="#1b281d"/><path d="M200 24C130 24 128 104 150 134 168 158 188 154 200 178 212 154 232 158 250 134 272 104 270 24 200 24z" fill="#d9c9a4"/><path d="M200 24C270 24 272 104 250 134 232 158 212 154 200 178 218 120 236 60 200 24z" fill="#f3e6c2"/><path d="M160 40Q200 16 240 40 220 22 200 22T160 40z" fill="#7a4d78"/><path d="M196 24Q188 0 172-12M202 24Q206-4 222-14" stroke="#5d7a45" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M164 78l26 12-20 12zM236 78l-26 12 20 12zM172 122l12 8 8-8 8 9 8-9 8 8 12-8-10 24-18 8-18-8z" fill="#ff9d3c"/><path d="M172 88l12 3-9 6zM228 88l-12 3 9 6z" fill="#fff0b0"/>`},
+{n:'The Longest Night',m:12,d:21,c:'Midwinter',t:'The sun has died and nobody has promised it will be back. A midnight cloak beaded with the whole winter sky, under a crown of bare branches with the moon caught in it.',
+ art:()=>`<path d="M172 60C140 30 120 0 112-40M146 24L112 14M130-4L104-16M228 60C260 30 280 0 288-40M254 24L288 14M270-4L296-16" stroke="#8d8374" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M200-44a30 30 0 1 0 26 46 24 24 0 1 1-26-46z" fill="#fffaf0"/>`+cloak('#1d2450','#364185','#090c20')+hood('#1d2450','#364185')+eyes('#cfe6ff')+(()=>{const p=[[140,250],[166,282],[150,330],[128,380],[162,410],[116,450],[262,250],[278,300],[254,346],[286,392],[266,440],[300,480]];return `<path d="M${p.slice(0,6).join('L')}M${p.slice(6).join('L')}" stroke="#9fb4e6" stroke-width="1.5" fill="none"/>`+p.map(([x,y],i)=>`<path d="M${x} ${y-8}l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff"/>`).join('')+dots(34,i=>`<circle cx="${104+(i*53)%190}" cy="${290+(i*71)%236}" r="${1+i%3*.6}" fill="#dfe9ff"/>`)})()}];
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const inYear=(h,y)=>{if(!h.donut)return new Date(y,h.m-1,h.d);const j=new Date(y,5,1);return new Date(y,5,1+(5-j.getDay()+7)%7)};
+for(const h of H){h.next=inYear(h,today.getFullYear());if(h.next<today)h.next=inYear(h,today.getFullYear()+1);h.days=Math.round((h.next-today)/864e5)}
+let pick=5;
+function show(i,move){pick=i;const h=H[i];$('cos').innerHTML=`<g class="${move?'rise':''}">${h.art()}</g>`;$('cos').setAttribute('aria-label',h.c+' costume for '+h.n);
+ $('who').textContent=h.c;$('tale').textContent=h.t;$('when').textContent=`${h.n}, ${h.next.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}. ${h.days===0?'That’s today.':h.days===1?'One day left.':h.days+' days left.'}`;
+ [...$('stones').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+H.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.append(h.n);const d=document.createElement('i');d.textContent=h.next.toLocaleDateString('en-US',{month:'short',day:'numeric'});b.append(d);b.onclick=()=>{show(i,true);if(innerWidth<641)$('when').scrollIntoView({block:'start'})};$('stones').append(b)});show(pick);
+
+async function copy(b,t){const was=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent=was,1800)}
+/* Made to measure. Everything is drafted in centimetres. */
+const K=['neck','drop','head','over'],NAME={neck:'Neck',drop:'Neck to hem',head:'Head',over:'Over the crown'};
+let u='in',cm={neck:38.1,drop:139.7,head:57.2,over:66},last;
+const put=()=>{for(const k of K)$(k).value=R(u==='in'?cm[k]/2.54:cm[k])},len=x=>u==='in'?R(x/2.54)+' in':R(x)+' cm';
+function draft(){const ok=x=>{$('copyPat').disabled=$('copyOrder').disabled=!x};try{for(const k of K){const[a,b]=EmmaDraft.LIMITS[k];if(!(cm[k]>=a&&cm[k]<=b))throw Error(`${NAME[k]} should be between ${len(a)} and ${len(b)}.`)}
+ last=EmmaDraft.cloak(cm);$('err').textContent='';$('pat').innerHTML=EmmaDraft.svg(last,{fill:'#1c4144'});
+ $('facts').innerHTML=`<div><b>${u==='in'?R(last.metres*1.0936)+' yd':last.metres+' m'}</b>of ${u==='in'?'60 in':'150 cm'} cloth, plus hood lining</div><div><b>${u==='in'?R(last.hem/91.44)+' yd':R(last.hem/100)+' m'}</b>of hem to sweep behind you</div><div><b>4 gores</b>cut head to tail, to save cloth</div>`;ok(1)}
+ catch(e){last=null;ok(0);$('err').textContent=e.message[0].toUpperCase()+e.message.slice(1)}}
+for(const k of K)$(k).addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));cm[k]=u==='in'?v*2.54:v;draft()});
+const unit=x=>{u=x;$('uin').setAttribute('aria-pressed',x==='in');$('ucm').setAttribute('aria-pressed',x==='cm');for(const k of K)if(!isFinite(cm[k]))cm[k]=EmmaDraft.LIMITS[k][0];put();draft()};
+$('uin').onclick=()=>unit('in');$('ucm').onclick=()=>unit('cm');$('m').onsubmit=e=>e.preventDefault();
+$('copyPat').onclick=e=>last&&copy(e.currentTarget,EmmaDraft.svg(last,{size:true,ink:'#000'}));
+$('copyOrder').onclick=e=>last&&copy(e.currentTarget,`Holidays Too: ${H[pick].c}, for ${H[pick].n}\nMade to measure: ${K.map(k=>NAME[k].toLowerCase()+' '+len(cm[k])).join(', ')}\nBreakaway clasp.`);unit('in');
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({pick,cm,u}));hot?.ready?.(d=>{if(d?.cm){cm=d.cm;show(d.pick);unit(d.u)}});
+}
+</script></body></html>
