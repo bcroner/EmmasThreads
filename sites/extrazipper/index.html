@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Extra Zipper</title>
+<meta name="claude:search" content="Brand showcase website for Extra Zipper, a sexy adult fashion concept with superfluous zippers for a date to open. Drag a large brass zipper, pick zip placements on a drawn outfit, and draft a made-to-measure skirt pattern. Red and blush, illustrated. Also: fashion landing page, clothing configurator, sewing pattern generator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fashion with more zippers than it needs. Made to measure, for adults.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* SPDX-License-Identifier: AGPL-3.0-or-later. One palette in both themes: lipstick red, blush, ink, brass. */
+:root{color-scheme:light;--red:#a50f2b;--deep:#7d0a20;--blush:#ffdcd6;--ink:#1f0a11;--brass:#e8b85a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--red);color:#fff;font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,84px)}h2{font-size:clamp(32px,5vw,50px)}h3{font-size:23px}p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}.blush{background:var(--blush);color:var(--ink)}
+button,.btn{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;padding:0 20px;border:2px solid currentColor;border-radius:4px;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true],.go{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}.small{font-size:14.5px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+nav{position:absolute;z-index:2;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:16px max(5vw,16px)}
+nav b{font:400 24px Gloock,Georgia,serif;margin-right:18px}nav a{padding:10px 0;font-weight:600}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(820px,100vh);align-items:center}
+.hero>div{padding:100px 24px 48px max(5vw,16px);max-width:660px;justify-self:end;width:100%}
+.hero>div p{font-size:20px}
+#big{display:block;width:100%;height:100%;max-height:900px;align-self:end;touch-action:pan-y}#big .pull{cursor:grab;touch-action:none}
+.slide{display:flex;align-items:center;gap:14px;margin-top:22px}.slide input{flex:1;max-width:300px;accent-color:var(--brass);height:44px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero>div{padding:132px 16px 8px;justify-self:start}nav{gap:0 13px}nav b{width:100%}nav a{font-size:14px}#big{height:480px}}
+</style>
+<nav><b>Extra Zipper</b><a href="#zips">Pick your zips</a><a href="#fit">Get measured</a><a href="#make">Make it yourself</a></nav>
+<header class="hero">
+ <div><h1>Go on, unzip me</h1>
+ <p>Beautiful clothes with more zippers than they need. Slide the one at the hip, slip a hand in, and grab your lover’s ass before the waiter comes back.</p>
+ <a class="btn go" href="#zips">Pick your zips</a>
+ <div class="slide"><label for="open">Unzip</label><input id="open" type="range" min="0" max="100" value="72"></div></div>
+ <svg id="big" viewBox="0 0 640 820" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Close view of a black satin skirt with a brass zipper open at the hip, showing pink lining"></svg>
+</header>
+
+<style>
+.pick{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#fig{width:100%;display:block}#fig .z{cursor:pointer}#fig .z:hover .hit{fill:#a50f2b22}#fig text{font:600 15px Figtree,sans-serif}
+.set{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;border:0}legend{font-weight:700;padding:0;margin-bottom:8px}
+.sw::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--c);margin-right:9px;border:1px solid #fff8;box-shadow:0 0 0 1px #0004}
+#order{background:#fff;padding:18px 20px;margin:0 0 14px;white-space:pre-wrap;font:15px/1.5 Figtree,sans-serif;min-height:7em}
+@media(max-width:760px){.pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band blush" id="zips"><div class="in pick">
+ <svg id="fig" viewBox="0 0 640 660" role="group" aria-label="Jacket and trousers, front and back. Tap a zipper to add or remove it."></svg>
+ <div><h2>Where do you want to be touched?</h2>
+ <p>You worked hard for that body. Tap a zip on the drawing, or choose here.</p>
+ <fieldset class="set" id="zones"><legend>Zips</legend></fieldset>
+ <fieldset class="set" id="cloth"><legend>Cloth</legend></fieldset>
+ <fieldset class="set" id="lining"><legend>Lining</legend></fieldset>
+ <fieldset class="set" id="metal"><legend>Metal</legend></fieldset>
+ <p id="order" aria-live="polite"></p><button class="go" id="copyOrder">Copy this design</button></div>
+</div></section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:28px}.rules svg{width:100%;height:190px;display:block;background:var(--deep);margin-bottom:16px}
+@media(max-width:760px){.rules{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in"><h2>Only the person you choose gets in</h2>
+<div class="rules">
+<div><svg viewBox="0 0 300 190" aria-hidden="true"><g transform="translate(92 95) rotate(-14)"><rect x="-26" y="-34" width="52" height="68" rx="10" fill="#e8b85a"/><rect x="-14" y="-22" width="28" height="16" rx="5" fill="#7d0a20"/><path d="M0 34v10" stroke="#fff" stroke-width="5"/></g><g transform="translate(200 100) rotate(18)"><path d="M-13-38h26l8 66a21 21 0 0 1-42 0z" fill="#e8b85a"/><path d="M-13-38h13v88a21 21 0 0 1-21-22z" fill="#f6d692"/><circle cy="26" r="8" fill="#7d0a20"/></g></svg>
+<h3>The pull comes off</h3><p>Each extra zip locks shut when its pull is removed. Hand your date the pull and you have said yes. Keep it and you haven’t.</p></div>
+<div><svg viewBox="0 0 300 190" aria-hidden="true"><path d="M40 30h220v130H40z" fill="#1f0a11"/><path d="M150 38c42 24 42 90 0 114-42-24-42-90 0-114z" fill="#ff7f9c"/><path d="M150 38c42 24 42 90 0 114 14-34 14-80 0-114z" fill="#ffb3c2"/><path d="M150 38c42 24 42 90 0 114M150 38c-42 24-42 90 0 114" fill="none" stroke="#e8b85a" stroke-width="6" stroke-dasharray="4 3"/></svg>
+<h3>The room sees lining</h3><p>Two overlapping satin flaps sit behind every opening. A hand slides between them. Nobody else gets a view.</p></div>
+<div><svg viewBox="0 0 300 190" aria-hidden="true"><path d="M50 24h200v142H50z" fill="#1f0a11"/><path d="M150 24v142" stroke="#e8b85a" stroke-width="13" stroke-dasharray="6 4"/><path d="M162 24h34v142h-34z" fill="#ff7f9c"/><path d="M196 24v142" stroke="#fff" stroke-width="2" stroke-dasharray="7 5"/></svg>
+<h3>Teeth never meet skin</h3><p>A soft guard runs behind the full length of the zip, with covered stops at both ends. The only bite is the one you asked for.</p></div>
+</div></div></section>
+
+<style>
+.fit{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.fit form{display:grid;gap:12px}.fit label{display:grid;grid-template-columns:1fr 104px;align-items:center;gap:10px}
+.fit input{font:16px Figtree,sans-serif;height:44px;padding:0 10px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);width:100%}
+#pat svg{width:100%;height:auto;display:block}#pat{background:#fff;padding:14px;color:var(--ink);overflow-x:auto}#pat svg{min-width:560px}.units{display:flex;gap:8px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0}.facts b{display:block;font:400 clamp(26px,4vw,40px)/1.1 Gloock,Georgia,serif;color:var(--red)}
+#err{color:var(--red);font-weight:700;margin:0;min-height:1.6em}
+@media(max-width:760px){.fit{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band blush" id="fit"><div class="in"><h2>Cut to your body, zipped to their hand</h2>
+<p>Type in five measurements and this page drafts your skirt. The extra zip is sized to the hand that will use it. Your numbers stay in this browser.</p>
+<div class="fit"><form id="m" autocomplete="off">
+ <div class="units" role="group" aria-label="Units"><button type="button" id="uin" aria-pressed="true">Inches</button><button type="button" id="ucm" aria-pressed="false">Centimetres</button></div>
+ <label for="waist">Your waist<input id="waist" inputmode="decimal"></label>
+ <label for="hip">Your hips, widest point<input id="hip" inputmode="decimal"></label>
+ <label for="hipDepth">Waist down to widest point<input id="hipDepth" inputmode="decimal"></label>
+ <label for="length">Skirt length<input id="length" inputmode="decimal"></label>
+ <label for="hand">Their hand, round the knuckles<input id="hand" inputmode="decimal"></label>
+ <p id="err" role="alert"></p></form>
+<div><div id="pat"></div><div class="facts" id="facts"></div>
+<button class="go" id="copyPat">Copy the cutting file</button>
+<p class="small" style="margin-top:14px">True-scale SVG, seam lines only. Add seam allowance, and sew a test in cheap cloth first: this is a first-draft pattern that nobody has worn yet.</p></div></div>
+</div></section>
+
+<style>
+.tiers{list-style:none;margin:26px 0;padding:0;display:grid;gap:4px}.tiers li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:14px 18px;background:var(--deep);width:var(--w)}
+.tiers b{font:400 28px/1.1 Gloock,Georgia,serif;color:var(--brass)}
+footer{background:var(--ink);padding:40px max(5vw,16px)}footer p{max-width:80ch}
+@media(max-width:760px){.tiers li{width:100%;grid-template-columns:104px minmax(0,1fr);gap:12px}.tiers b{font-size:22px}}
+</style>
+<section class="band" id="make"><div class="in"><h2>Your name on the label, not ours</h2>
+<p>Extra Zipper shows what a designer can do with EmmasThreads, an open standard for starting a fashion house. Buy the package at your price level and it brings the machines, the plans and the patterns. Each level costs 100 times the last, plus a third of its price each month to run.</p>
+<ol class="tiers"><li style="--w:52%"><b>$10.0K</b><span>One designer, one room</span></li><li style="--w:64%"><b>$1.00M</b><span>An atelier that cuts and fits in-house</span></li><li style="--w:76%"><b>$100M</b><span>Regional factories</span></li><li style="--w:88%"><b>$10.0B</b><span>A global brand house</span></li><li style="--w:100%"><b>$1.00T</b><span>Fiber, mills, factories, stores and recycling</span></li></ol>
+<a class="btn" href="https://github.com/bcroner/EmmasThreads">Read the standard on GitHub</a></div></section>
+<footer><div class="in"><p><b>Not on sale yet.</b> These are concept designs. Made-to-measure orders will open through the <a href="https://github.com/bcroner/NOMGR">NOMGR</a> market when it launches.</p>
+<p class="small">For adults, 18 and over, in adult sizes only. Ask first, every time: a zipper is an invitation only when the wearer says so. For something darker, see <a href="https://holidaystoo.com">Holidays Too</a>. Free software under the GNU AGPL, version 3 or later: <a href="https://github.com/bcroner/EmmasThreads">source</a>.</p></div></footer>
+
+<script src="draft.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),R=x=>Math.round(x*10)/10;
+/* A closed-end zip from A to B, open for fraction o of its length. */
+function zip(ax,ay,bx,by,o,{gap=10,t=4,metal='#e8b85a',line='#ff7f9c',tape='#0d0508',pull=true,cls=''}={}){
+ const L=Math.hypot(bx-ax,by-ay),a=Math.atan2(by-ay,bx-ax)*180/Math.PI-90,E=Math.max(o*L,.01);
+ const h=s=>s<E?gap*Math.pow(Math.sin(Math.PI*s/E),.8):0;
+ let l='',r='',tl='',tr='';
+ for(let s=0;s<=L;s+=t/2){const k=h(s);l+=`L${R(-k)} ${R(s)}`;r=`L${R(k)} ${R(s)}`+r}
+ for(let s=0,i=0;s<=L;s+=t,i++){const k=h(s),d=k>.4?0:t*.5;tl+=`M${R(-k-t*.35)} ${R(s)}h${R(t*.95)}`;tr+=`M${R(k-t*.6)} ${R(s+d)}h${R(t*.95)}`}
+ return `<g transform="translate(${ax} ${ay}) rotate(${R(a)})"><path d="M0 0${l}${r}Z" fill="${line}" stroke="${tape}" stroke-width="${t*3}" stroke-linejoin="round" paint-order="stroke"/>`+
+ `<path d="M0 ${R(E*.1)}Q${R(gap*.7)} ${R(E/2)} 0 ${R(E*.93)}Q${R(gap*.15)} ${R(E/2)} 0 ${R(E*.1)}" fill="#fff" opacity=".28"/>`+
+ `<path d="${tl}${tr}" stroke="${metal}" stroke-width="${R(t*.55)}"/>`+
+ (pull?`<g class="pull ${cls}" transform="translate(0 ${R(E)})"><rect x="${-t*4}" y="${-t*3}" width="${t*8}" height="${t*14}" fill="transparent"/><path d="M${-t*1.7} ${-t*1.6}h${t*3.4}l${-t*.6} ${t*3.6}h${-t*2.2}z" fill="${metal}"/><path d="M${-t*.8} ${t*.6}h${t*1.6}l${t*.45} ${t*6}a${t*1.25} ${t*1.25} 0 0 1 ${-t*2.5} 0z" fill="${metal}" stroke="#0006" stroke-width="${t*.14}"/><circle cy="${t*6.4}" r="${t*.5}" fill="#0008"/></g>`:'')+`</g>`}
+
+/* Hero: a hip in black satin. */
+const big=$('big'),A=[418,196],B=[330,622];let open=.72;
+function hero(){big.innerHTML=`<defs><linearGradient id="sa" x1="0" x2="1"><stop offset="0" stop-color="#0c0407"/><stop offset=".45" stop-color="#3b1722"/><stop offset=".62" stop-color="#6d3444"/><stop offset=".8" stop-color="#2a0f18"/><stop offset="1" stop-color="#0c0407"/></linearGradient><linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#8f4a35"/><stop offset=".6" stop-color="#d98f6c"/><stop offset="1" stop-color="#a65b43"/></linearGradient></defs>
+<path d="M640 0H300C250 200 90 420 60 820H640z" fill="#7d0a20"/>
+<path d="M196 0C202 60 206 90 196 140L452 140C446 90 452 50 462 0z" fill="url(#sk)"/>
+<path d="M190 128Q326 158 458 128C480 230 566 300 574 440C580 570 552 700 540 820H110C104 690 92 560 104 430C116 300 178 230 190 128z" fill="url(#sa)"/>
+<path d="M190 128Q326 158 458 128L464 164Q326 196 184 164z" fill="#12060a"/><path d="M184 164Q326 196 464 164" fill="none" stroke="#6d3444" stroke-width="2"/>
+<path d="M150 430C190 520 170 700 190 820M236 560C262 650 250 740 262 820M486 520C500 620 480 720 478 820" fill="none" stroke="#0a0305" stroke-width="16" opacity=".45" stroke-linecap="round"/>
+<path d="M170 430C206 520 188 700 208 820M504 520C516 620 498 720 496 820" fill="none" stroke="#8a4a5c" stroke-width="4" opacity=".5" stroke-linecap="round"/>
+${zip(...A,...B,open,{gap:40,t:9})}`}
+const setOpen=v=>{open=Math.min(1,Math.max(.03,v));$('open').value=Math.round(open*100);hero()};
+let drag=false;
+big.addEventListener('pointerdown',e=>{if(e.target.closest('.pull')){drag=true;big.setPointerCapture(e.pointerId);e.preventDefault()}});
+big.addEventListener('pointermove',e=>{if(!drag)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(big.getScreenCTM().inverse()),dx=B[0]-A[0],dy=B[1]-A[1];setOpen(((p.x-A[0])*dx+(p.y-A[1])*dy)/(dx*dx+dy*dy))});
+for(const n of['pointerup','pointercancel'])big.addEventListener(n,()=>drag=false);
+$('open').addEventListener('input',e=>setOpen(e.target.value/100));hero();
+
+/* Placement picker. Coordinates are on the drawing below. */
+const Z={chest:['Chest',[[122,112,140,178],[198,112,180,178]],'jacket'],arms:['Biceps',[[66,118,56,186],[254,118,264,186]],'jacket'],abs:['Abs',[[132,196,132,254],[188,196,188,254]],'jacket'],back:['Back',[[446,104,470,196],[514,104,490,196]],'jacket'],hip:['Hips and ass',[[424,300,446,376],[536,300,514,376]],'trousers'],front:['Low front',[[178,304,164,366]],'trousers'],thigh:['Thighs',[[112,362,110,452],[208,362,210,452]],'trousers']};
+const O={cloth:{'Black satin':['#24121a','#3f222d'],'Wine leather':['#5c1024','#7e2138'],'Bottle velvet':['#12382f','#22564a'],'Bone wool':['#d8c8b4','#efe3d4']},lining:{'Hot pink':'#ff5f86','Scarlet':'#e3122f','Ice blue':'#9fd6ea'},metal:{Brass:'#e8b85a',Silver:'#dfe3e8',Black:'#4a4146'}};
+let S={zones:['hip','chest'],cloth:'Black satin',lining:'Hot pink',metal:'Brass'};
+function fig(){const[c,e]=O.cloth[S.cloth],top='M124 62L160 78L196 62L238 82L284 232L252 244L226 160L228 270H92L94 160L68 244L36 232L82 82z',leg='M94 274H226L240 420L222 634H172L160 392L148 634H98L80 420z';
+ const body=dx=>`<g transform="translate(${dx} 0)" fill="${c}" stroke="${e}" stroke-width="2.5" stroke-linejoin="round"><path d="${leg}"/><path d="${top}"/></g>`;
+ $('fig').innerHTML=body(0)+body(320)+`<g fill="none" stroke="${e}" stroke-width="2.5"><path d="M124 62L160 116L196 62M160 116V270M94 292H226M414 292H546M480 70V270M444 62Q480 82 516 62M416 104Q480 118 544 104M480 292V392"/></g><text x="160" y="36" text-anchor="middle" fill="#1f0a11">Front</text><text x="480" y="36" text-anchor="middle" fill="#1f0a11">Back</text>`+
+ Object.entries(Z).map(([k,[n,ps]])=>`<g class="z" data-z="${k}"><title>${n}</title>`+ps.map(p=>{const on=S.zones.includes(k);return `<rect class="hit" x="${Math.min(p[0],p[2])-20}" y="${p[1]-14}" width="${Math.abs(p[0]-p[2])+40}" height="${p[3]-p[1]+34}" fill="transparent"/>`+(on?zip(...p,.72,{gap:9,t:2.6,metal:O.metal[S.metal],line:O.lining[S.lining]}):`<path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}" stroke="#ff9fb3" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/>`)}).join('')+'</g>').join('');
+ const list=S.zones.map(k=>Z[k][0].toLowerCase()),g=[...new Set(S.zones.map(k=>Z[k][2]))];
+ $('order').textContent=list.length?`Extra Zipper ${g.join(' and ')}, made to measure\nExtra zips: ${list.join(', ')}\nCloth: ${S.cloth}. Lining: ${S.lining}. Metal: ${S.metal}.\nLocking zips with removable pulls, reach-in lining, zip guards.`:'No extra zips yet. Tap one to begin.';
+ $('copyOrder').disabled=!list.length}
+const chips=(id,items,on,cb)=>{for(const[k,n,c]of items){const b=document.createElement('button');b.type='button';b.textContent=n;if(c){b.className='sw';b.style.setProperty('--c',c)}b.dataset.k=k;b.onclick=()=>{cb(k);paint()};$(id).append(b)}};
+const tog=k=>S.zones=S.zones.includes(k)?S.zones.filter(x=>x!==k):[...S.zones,k];
+chips('zones',Object.entries(Z).map(([k,v])=>[k,v[0]]),0,tog);
+for(const g of['cloth','lining','metal'])chips(g,Object.entries(O[g]).map(([k,v])=>[k,k,Array.isArray(v)?v[0]:v]),0,k=>S[g]=k);
+function paint(){for(const b of document.querySelectorAll('.set button')){const g=b.parentNode.id,k=b.dataset.k;b.setAttribute('aria-pressed',g==='zones'?S.zones.includes(k):S[g]===k)}fig()}
+$('fig').addEventListener('click',e=>{const z=e.target.closest('.z');if(z){tog(z.dataset.z);paint()}});paint();
+
+async function copy(b,t){const was=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent=was,1800)}
+$('copyOrder').onclick=e=>copy(e.currentTarget,$('order').textContent);
+
+/* Made to measure. Everything is drafted in centimetres. */
+const K=['waist','hip','hipDepth','length','hand'],NAME={waist:'Waist',hip:'Hips',hipDepth:'Waist to widest point',length:'Skirt length',hand:'Hand'};
+let u='in',cm={waist:73.7,hip:101.6,hipDepth:20.3,length:58.4,hand:21.6},last;
+const show=()=>{for(const k of K)$(k).value=R(u==='in'?cm[k]/2.54:cm[k])},len=x=>u==='in'?R(x/2.54)+' in':R(x)+' cm';
+function draft(){try{for(const k of K){const[a,b]=EmmaDraft.LIMITS[k];if(!(cm[k]>=a&&cm[k]<=b))throw Error(`${NAME[k]} should be between ${len(a)} and ${len(b)}.`)}
+ last=EmmaDraft.skirt(cm);$('err').textContent='';$('pat').innerHTML=EmmaDraft.svg(last,{accent:'#a50f2b',fill:'#ffdcd6'});
+ $('facts').innerHTML=`<div><b>${len(last.zipLength)}</b>extra zip</div><div><b>${u==='in'?R(last.metres*1.0936)+' yd':last.metres+' m'}</b>of ${u==='in'?'60 in':'150 cm'} cloth</div><div><b>${len(last.waistband)}</b>waistband, with overlap</div>`;$('copyPat').disabled=false}
+ catch(e){last=null;$('copyPat').disabled=true;$('err').textContent=e.message[0].toUpperCase()+e.message.slice(1)}}
+for(const k of K)$(k).addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));cm[k]=u==='in'?v*2.54:v;draft()});
+const unit=x=>{u=x;$('uin').setAttribute('aria-pressed',x==='in');$('ucm').setAttribute('aria-pressed',x==='cm');for(const k of K)if(!isFinite(cm[k]))cm[k]=EmmaDraft.LIMITS[k][0];show();draft()};
+$('uin').onclick=()=>unit('in');$('ucm').onclick=()=>unit('cm');$('m').onsubmit=e=>e.preventDefault();
+$('copyPat').onclick=e=>last&&copy(e.currentTarget,EmmaDraft.svg(last,{size:true,ink:'#000',accent:'#c00'}));unit('in');
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,cm,u}));hot?.ready?.(d=>{if(d?.S){S=d.S;cm=d.cm;paint();unit(d.u)}});
+}
+</script></body></html>

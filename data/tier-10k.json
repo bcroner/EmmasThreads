@@ -1,0 +1,42 @@
+{
+ "tier": "$10.0K", "revision": "0.1", "priced_on": "2026-12-23",
+ "ceiling_usd": 10000, "monthly_fraction": 0.3333333333, "sales_tax": 0.08,
+ "items": [
+  {"id":"lockstitch","name":"Juki DDL-8700 industrial lockstitch, table and servo motor","qty":1,"list":999.00,"now":999.00,"life_y":20,"src":"https://www.walmart.com/c/kp/juki-ddl"},
+  {"id":"serger","name":"Juki MO-654DE 2/3/4-thread serger","qty":1,"list":549.00,"now":499.00,"life_y":10,"src":"https://www.qualitysewing.com/products/juki-mo-654de-portable-2-3-4-thread-serger ; https://www.target.com/p/juki-mo-654de-pearl-2-3-4-thread-serger-sewing-machine/-/A-89134215"},
+  {"id":"coverstitch","name":"Janome CoverPro 1000CPX coverstitch","qty":1,"list":749.00,"now":649.00,"life_y":10,"src":"https://janome.com/?p=3821 ; https://www.qualitysewing.com/products/janome-coverpro-1000cpx-coverstitch-machine"},
+  {"id":"zigzag","name":"Janome HD3000 (zigzag and buttonholes)","qty":1,"list":529.00,"now":469.00,"life_y":12,"src":"https://www.qualitysewing.com/products/janome-hd3000-heavy-duty-sewing-machine ; https://www.target.com/p/-/A-89051552"},
+  {"id":"embroidery","name":"Brother PRS100 free-arm embroidery, 8 x 8 in","qty":1,"list":3999.99,"now":3999.99,"life_y":8,"src":"https://www.brother-usa.com/products/prs100"},
+  {"id":"press","name":"HPN Black Series 16 x 20 in T-shirt press","qty":1,"list":629.95,"now":629.95,"life_y":7,"src":"https://www.walmart.com/ip/7235756074"},
+  {"id":"cutter","name":"Silhouette Cameo 5 vinyl and stencil cutter","qty":1,"list":329.99,"now":289.99,"life_y":5,"src":"https://www.silhouetteamerica.com/cameo-5?c=b"},
+  {"id":"form_f","name":"Singer DF150 adjustable dress form, S/M","qty":1,"list":209.99,"now":209.99,"life_y":10,"src":"https://www.staples.com/singer-adjustable-dress-form-flannel-df150sm-rd/product_24702077"},
+  {"id":"form_m","name":"Male torso form, height adjustable, padded out to measure","qty":1,"list":174.95,"now":174.95,"life_y":10,"src":"https://www.ebay.com/itm/397331008477"},
+  {"id":"bot","name":"Grab-a-Bot studio assistant, level 0 (no hardware)","qty":1,"list":0,"now":0,"life_y":3,"src":"https://github.com/bcroner/GrabABot"}
+ ],
+ "gadgets": [
+  ["Cutting table, 36 x 72 in, folding",1,180,10], ["Steam iron, 1,700 W",1,90,5], ["Pressing board, tailor's ham, sleeve roll",1,110,10],
+  ["Cutting mats and rotary cutters",1,90,3], ["Shears, snips, seam rippers",1,90,8], ["Pattern rulers, curves, tapes",1,60,10],
+  ["Pins, needles, chalk, awl",1,40,2], ["Presser feet: zipper, invisible zipper, PTFE, piping",1,50,8],
+  ["Zipper chain, sliders, stops, pliers",1,90,2], ["Thread: cones and embroidery set",1,120,2], ["Stabilizer and spare hoops",1,50,2],
+  ["Work chair",1,90,8], ["Task lighting",1,50,8], ["Garment rack and hangers",1,50,8],
+  ["ABC extinguisher, smoke alarm",1,60,8], ["First-aid kit, sharps jar",1,20,4], ["Fiber, care and size labels",1,40,1]
+ ],
+ "hours_month": 160,
+ "work": {
+  "_note": "Assumptions to time in the studio, not measurements. hours = hands-on hours each, materials = cloth, trim and thread each, make = pieces in the sample month",
+  "Extra Zipper skirt, made to measure": {"hours":4.5,"materials":38,"make":12},
+  "Holidays Too hooded cloak": {"hours":6.0,"materials":72,"make":8},
+  "Printed or embroidered T-shirt": {"hours":0.5,"materials":9,"make":40}
+ },
+ "wage_for_pricing": 25,
+ "monthly_other": {"design and digitizing software (allowance)":40,"needles, blades, stabilizer, transfer film (allowance)":90,"maintenance and repairs (allowance)":80,"flammability and wear testing (allowance)":150},
+ "kwh_usd": 0.182,
+ "circuit": {"volts":120,"amps":15,"continuous_hours":3,"continuous_fraction":0.8},
+ "appliances": {"_note":"watts = assumed maximum, check each nameplate; duty = assumed average fraction while in use",
+  "press":[1800,0.45],"iron":[1700,0.40],"lockstitch":[550,0.25],"serger":[120,0.50],"coverstitch":[120,0.50],"zigzag":[85,0.50],"embroidery":[120,0.60],"cutter":[40,0.50],"lights and laptop":[200,0.80]},
+ "schedules": {
+  "sewing day": {"weight":4,"runs":[["U","lights and laptop",9,17],["U","lockstitch",9,12],["H","iron",9,12],["U","embroidery",9,13],["U","serger",13,14.5],["U","coverstitch",14.5,15.5],["U","zigzag",15.5,16],["H","iron",13,16.5]]},
+  "print day": {"weight":1,"runs":[["U","lights and laptop",9,17],["U","cutter",9,11],["H","press",10.5,14],["U","embroidery",10,16],["H","iron",15,16]]}
+ },
+ "days_worked_per_month": 21.7
+}
